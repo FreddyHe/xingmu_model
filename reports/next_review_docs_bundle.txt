@@ -1,0 +1,734 @@
+
+
+============================================================
+FILE: reports/final_model_inventory_v031.md
+============================================================
+# Final Model Inventory v0.3.1
+
+Generated: 2026-05-02 09:15:14 UTC
+
+This report adds Round3.1 M1 Plan A and keeps the previous M7 Round3.1 artifact set. v0.3 artifacts are not overwritten.
+
+## Round3.1 Delta
+
+| model | status | artifact_set | train_images | val_images | train_val_boxes | class_count | best_pt | onnx | mAP50 | mAP50-95 | metric_source | data_sources | classes_below_threshold | decision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| m1_uav_rgb_general | round31_trained | round31 | 13243 | 1655 | 320735 | 7 | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.pt | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.onnx | 0.90992 | 0.71061 | train_results_best_mAP50-95 | VisDrone/COCO pre-round3 M1 data plus Roboflow excavator/construction/vendor/foodcart/boat/vehicle sources and existing traffic vehicle source. |  | eligible: Plan A vehicle remap has non-zero vehicle coverage and all core classes meet train>=200,val>0 |
+| m7_solar | round31_trained | round31 | 9002 | 1125 | 43797 | 5 | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.pt | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.onnx | 0.61696 | 0.35883 | train_results_best_mAP50-95 | M7 Round3.1 shadow/soiling remapped public bbox data. |  | eligible for field validation; public mixed-domain validation remains a boundary |
+
+## v0.3 Reference
+
+# Final Model Inventory v0.3
+
+Generated: 2026-05-01 02:48:56 UTC
+
+Round3 inventory keeps v0.2 artifacts intact. `artifact_set=round3` means the model was exported from `runs/train/round3_<model>`.
+
+| model | round3_status | artifact_set | train_images | val_images | train_val_boxes | class_count | best_pt | onnx | mAP50 | mAP50-95 | metric_source | round3_data_sources | classes_below_200_boxes | decision |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| m1_uav_rgb_general | trained | round3 | 11309 | 1413 | 310351 | 10 | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round3/best.pt | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round3/best.onnx | 0.773 | 0.58 | round3_validation_summary_m1.md | m1_excavators: mohamed-sabek-6zmr6/excavators-cwlh0/1 (('excavator', 'engineering_vehicle'), images=2261, boxes=2612); m1_construction_equipment: semcons/construction-equipment-6r96y-twbv8/1 (('engineering_vehicle', 'excavator', 'dump_truck'), images=333, boxes=442); m1_street_vendors_public: public-2mrlb/street-vendors/1 (('vendor_cart',), images=210, boxes=356); m1_foodcart: 1-2b31n/foodcart-qj59z/1 (('vendor_cart',), images=1054, boxes=1239); m1_wsod_boat: wsod/water-surface-object-detection/1 (('boat',), images=293, boxes=480) | vehicle=0 | eligible: added engineering_vehicle/excavator/dump_truck/vendor_cart/boat coverage >= 200 boxes |
+| m2_thermal | trained | round3 | 31633 | 3954 | 224527 | 5 | /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/best.pt | /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/best.onnx | 0.818 | 0.616 | round3_validation_summary_m2.md | m2_maritime_ir: k4s/maritime-detection-ir/1 (('thermal_boat',), images=143, boxes=294); m2_thermal_ships: ali-pxypy/thermal-ships-moctp/1 (('thermal_boat',), images=439, boxes=869); m2_thermal_ships2: ships-exh8d/thermal-ships-rl2lb/1 (('thermal_boat',), images=2067, boxes=3498) |  | eligible: added thermal_boat coverage >= 200 boxes |
+| m3_smoke_fire | not_run | formal | 6699 | 2396 | 21999 | 2 | /root/autodl-fs/xingmu_model/weights/m3_smoke_fire/formal/best.pt | /root/autodl-fs/xingmu_model/weights/m3_smoke_fire/formal/best.onnx |  |  |  | no Round3 dataset selected |  | not retrained: no Round3 missing-class target in develop_2.md |
+| m4_ppe | not_run | formal | 14747 | 1413 | 61824 | 3 | /root/autodl-fs/xingmu_model/weights/m4_ppe/formal/best.pt | /root/autodl-fs/xingmu_model/weights/m4_ppe/formal/best.onnx |  |  |  | no Round3 dataset selected |  | not retrained: no Round3 missing-class target in develop_2.md |
+| m5_road_municipal | trained | round3 | 14505 | 1813 | 53795 | 8 | /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/best.pt | /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/best.onnx | 0.671 | 0.421 | round3_validation_summary.md | m5_traffic_vehicle: yolo-iuil0/traffic-4zbse/9 (('vehicle',), images=1830, boxes=10523); m5_road_marking: road-mark/road-marking-cnzo6/1 (('traffic_marking',), images=5567, boxes=24897); m5_road_debris: fallen-object/detection-of-dribes-on-roads-gzats/1 (('road_debris',), images=338, boxes=2711) |  | eligible: added vehicle/traffic_marking/road_debris coverage >= 200 boxes |
+| m6_water_env | trained | round3 | 24007 | 3000 | 94016 | 8 | /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/best.pt | /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/best.onnx | 0.755 | 0.498 | round3_validation_summary.md | m6_person_water: drowning-detection/person-detection-in-water/1 (('person',), images=11609, boxes=65841); m6_wsodd: maritime-cumkb/wsodd_maritime/1 (('person', 'floating_debris'), images=5836, boxes=12725); m6_buoys_boats: clearwater/buoys-and-boats/1 (('person',), images=3240, boxes=5244); m6_trashbag: garbage-bag/trashbag-finder/4 (('garbage_bag',), images=340, boxes=633); m6_construction_waste: josiahs-project/construction-waste-fx7td/1 (('construction_waste',), images=350, boxes=2869); m6_construction_waste_id: royal-melbourne-institute-of-technology/construction-waste-id/1 (('construction_waste',), images=34, boxes=846); m6_construction_debris: mtp-yes1o/construction-debris/1 (('construction_waste',), images=590, boxes=1339); m6_cd_waste: images-r8w7j/construction-and-demolition-waste/1 (('construction_waste',), images=183, boxes=218) |  | eligible: added person/floating_debris/garbage_bag/construction_waste coverage >= 200 boxes |
+| m7_solar | not_run | round2 | 4431 | 553 | 31419 | 5 | /root/autodl-fs/xingmu_model/weights/m7_solar/round2/best.pt | /root/autodl-fs/xingmu_model/weights/m7_solar/round2/best.onnx |  |  |  | m7_shadow: research-yolov/solar-panel-defects-gcmm8/1 (('shadow',), images=176, boxes=205) | shadow=110 | not trained: shadow remains below the 200-box Round3 training threshold and true soiling needs more bbox data |
+
+
+============================================================
+FILE: reports/v031_class_coverage_final.md
+============================================================
+# v0.3.1 Class Coverage Final
+
+Generated: 2026-05-02 09:15:15 UTC
+
+## M1 Round3.1 Plan A
+
+| class_id | class | train_images | train_boxes | val_images | val_boxes | test_images | test_boxes | total_boxes | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | person | 7099 | 104911 | 881 | 12779 | 925 | 13414 | 131104 | supported |
+| 1 | vehicle | 7473 | 174523 | 936 | 22195 | 961 | 22879 | 219597 | supported |
+| 2 | boat | 335 | 725 | 39 | 76 | 40 | 103 | 904 | supported |
+| 3 | engineering_vehicle | 962 | 1000 | 129 | 137 | 124 | 131 | 1268 | supported |
+| 4 | excavator | 1097 | 1360 | 156 | 201 | 119 | 141 | 1702 | supported |
+| 5 | dump_truck | 1025 | 1262 | 127 | 152 | 112 | 135 | 1549 | supported |
+| 6 | vendor_cart | 1014 | 1269 | 110 | 145 | 140 | 181 | 1595 | supported |
+
+## M7 Round3.1
+
+| class_id | class | train_images | train_boxes | val_images | val_boxes | test_images | test_boxes | total_boxes | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | solar_panel | 697 | 8883 | 104 | 1239 | 103 | 1407 | 11529 | supported |
+| 1 | panel_damage | 753 | 5545 | 99 | 607 | 94 | 572 | 6724 | supported |
+| 2 | panel_soiling | 4544 | 11883 | 580 | 1324 | 573 | 1516 | 14723 | supported |
+| 3 | hotspot | 2759 | 11915 | 316 | 1425 | 319 | 1378 | 14718 | supported |
+| 4 | shadow | 364 | 877 | 39 | 99 | 50 | 158 | 1134 | supported |
+
+Earlier v0.3 coverage remains in `reports/v03_class_coverage_final.md`.
+
+
+============================================================
+FILE: reports/m1_round31_validation_summary.md
+============================================================
+# M1 Round3.1 Validation Summary
+
+Generated: 2026-05-02 09:15:14 UTC
+
+| log | precision | recall | mAP50 | mAP50-95 |
+| --- | --- | --- | --- | --- |
+| /root/autodl-fs/xingmu_model/reports/train_logs/round31_m1_uav_rgb_general_val.log | 0.92 | 0.856 | 0.911 | 0.712 |
+
+## Per-Class Metrics
+
+| class | precision | recall | mAP50 | mAP50-95 |
+| --- | --- | --- | --- | --- |
+| person | 0.842 | 0.646 | 0.74 | 0.391 |
+| vehicle | 0.905 | 0.872 | 0.918 | 0.669 |
+| boat | 0.957 | 0.884 | 0.963 | 0.721 |
+| engineering_vehicle | 0.93 | 0.92 | 0.954 | 0.879 |
+| excavator | 0.955 | 0.946 | 0.959 | 0.822 |
+| dump_truck | 0.912 | 0.783 | 0.866 | 0.686 |
+| vendor_cart | 0.938 | 0.937 | 0.974 | 0.815 |
+
+## Coverage Gate
+
+| class_id | class | train_images | train_boxes | val_images | val_boxes | test_images | test_boxes | total_boxes | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | person | 7099 | 104911 | 881 | 12779 | 925 | 13414 | 131104 | supported |
+| 1 | vehicle | 7473 | 174523 | 936 | 22195 | 961 | 22879 | 219597 | supported |
+| 2 | boat | 335 | 725 | 39 | 76 | 40 | 103 | 904 | supported |
+| 3 | engineering_vehicle | 962 | 1000 | 129 | 137 | 124 | 131 | 1268 | supported |
+| 4 | excavator | 1097 | 1360 | 156 | 201 | 119 | 141 | 1702 | supported |
+| 5 | dump_truck | 1025 | 1262 | 127 | 152 | 112 | 135 | 1549 | supported |
+| 6 | vendor_cart | 1014 | 1269 | 110 | 145 | 140 | 181 | 1595 | supported |
+
+## Decision
+
+M1 Round3.1 is eligible for formal review if `best.pt`, `last.pt`, and `best.onnx` exist and all classes remain supported.
+
+
+============================================================
+FILE: reports/m1_round31_dataset_stats.md
+============================================================
+# M1 Round3.1 Dataset Stats
+
+Generated: 2026-05-01 23:02:18 UTC
+
+## Selected Sources
+
+| source | required | images | boxes | class_boxes | matched_classes |
+| --- | --- | --- | --- | --- | --- |
+| m1_pre_round3_existing | True | 9986 | 339778 | {"boat": 424, "person": 131104, "vehicle": 208250} | {"0": "person", "1": "vehicle", "2": "vehicle", "3": "vehicle", "4": "vehicle", "5": "boat", "6": "engineering_vehicle", "7": "excavator", "8": "dump_truck", "9": "vendor_cart"} |
+| m1_excavators | True | 2645 | 3881 | {"dump_truck": 1269, "engineering_vehicle": 1080, "excavator": 1532} | {"EXCAVATORS": "excavator", "dump truck": "dump_truck", "wheel loader": "engineering_vehicle"} |
+| m1_construction_equipment | True | 456 | 737 | {"dump_truck": 280, "engineering_vehicle": 189, "excavator": 170, "vehicle": 98} | {"Dump Truck": "dump_truck", "Excavator": "excavator", "Front End Loader": "engineering_vehicle", "Skid Steer": "engineering_vehicle", "Tractor Trailer": "vehicle", "Trailer": "vehicle", "Vehicle": "vehicle"} |
+| m1_street_vendors_public | True | 210 | 356 | {"vendor_cart": 356} | {"street-vendor": "vendor_cart"} |
+| m1_foodcart | True | 1054 | 1239 | {"vendor_cart": 1239} | {"food cart": "vendor_cart", "kiosk": "vendor_cart", "shop on wheels": "vendor_cart"} |
+| m1_wsod_boat | True | 293 | 480 | {"boat": 480} | {"boat": "boat"} |
+| m1_vehicle_single | False | 81 | 726 | {"vehicle": 726} | {"vehicle": "vehicle"} |
+| m1_traffic_vehicle_existing | False | 1830 | 10523 | {"vehicle": 10523} | {"bus": "vehicle", "car": "vehicle", "truck": "vehicle"} |
+
+## Rejected Or Skipped Sources
+
+| source | decision | reason |
+| --- | --- | --- |
+| m1_vendor_geoai | rejected_no_mapped_classes | no source classes matched the Plan A alias map |
+| m1_street_vendors_big | rejected_no_class_names | no data.yaml names were found |
+| m1_apoce | rejected_no_class_names | no data.yaml names were found |
+
+## Merge
+
+| status | detail |
+| --- | --- |
+| merged | <00:04, 1972.45it/s]
+train:  30%|██▉       | 3958/13243 [00:01<00:04, 2199.85it/s]
+train:  32%|███▏      | 4235/13243 [00:01<00:03, 2353.20it/s]
+train:  34%|███▍      | 4516/13243 [00:01<00:03, 2478.96it/s]
+train:  36%|███▌      | 4771/13243 [00:02<00:03, 2494.88it/s]
+train:  38%|███▊      | 5051/13243 [00:02<00:03, 2582.61it/s]
+train:  40%|████      | 5326/13243 [00:02<00:03, 2629.39it/s]
+train:  42%|████▏     | 5595/13243 [00:02<00:02, 2645.45it/s]
+train:  44%|████▍     | 5875/13243 [00:02<00:02, 2689.60it/s]
+train:  47%|████▋     | 6160/13243 [00:02<00:02, 2736.21it/s]
+train:  49%|████▊     | 6441/13243 [00:02<00:02, 2756.93it/s]
+train:  51%|█████     | 6721/13243 [00:02<00:02, 2769.27it/s]
+train:  53%|█████▎    | 7003/13243 [00:02<00:02, 2783.70it/s]
+train:  55%|█████▍    | 7282/13243 [00:02<00:02, 2762.02it/s]
+train:  57%|█████▋    | 7559/13243 [00:03<00:02, 2761.63it/s]
+train:  59%|█████▉    | 7836/13243 [00:03<00:01, 2746.98it/s]
+train:  61%|██████▏   | 8119/13243 [00:03<00:01, 2771.13it/s]
+train:  63%|██████▎   | 8397/13243 [00:03<00:01, 2752.84it/s]
+train:  66%|██████▌   | 8679/13243 [00:03<00:01, 2769.75it/s]
+train:  68%|██████▊   | 8977/13243 [00:03<00:01, 2831.60it/s]
+train:  70%|███████   | 9321/13243 [00:03<00:01, 3012.74it/s]
+train:  73%|███████▎  | 9652/13243 [00:03<00:01, 3098.83it/s]
+train:  75%|███████▌  | 9976/13243 [00:03<00:01, 3140.91it/s]
+train:  78%|███████▊  | 10295/13243 [00:03<00:00, 3154.38it/s]
+train:  80%|████████  | 10630/13243 [00:04<00:00, 3212.31it/s]
+train:  83%|████████▎ | 10962/13243 [00:04<00:00, 3243.19it/s]
+train:  85%|████████▌ | 11287/13243 [00:04<00:00, 3244.08it/s]
+train:  88%|████████▊ | 11612/13243 [00:04<00:00, 3177.15it/s]
+train:  90%|█████████ | 11931/13243 [00:04<00:00, 3038.77it/s]
+train:  92%|█████████▏| 12237/13243 [00:04<00:00, 2947.01it/s]
+train:  95%|█████████▍| 12533/13243 [00:04<00:00, 2904.45it/s]
+train:  97%|█████████▋| 12825/13243 [00:04<00:00, 2871.43it/s]
+train:  99%|█████████▉| 13113/13243 [00:04<00:00, 2852.28it/s]
+train: 100%|██████████| 13243/13243 [00:04<00:00, 2678.65it/s]
+
+val:   0%|          | 0/1655 [00:00<?, ?it/s]
+val:  16%|█▌        | 268/1655 [00:00<00:00, 2675.97it/s]
+val:  33%|███▎      | 544/1655 [00:00<00:00, 2720.12it/s]
+val:  49%|████▉     | 817/1655 [00:00<00:00, 2701.37it/s]
+val:  66%|██████▌   | 1088/1655 [00:00<00:00, 2698.14it/s]
+val:  82%|████████▏ | 1358/1655 [00:00<00:00, 2693.02it/s]
+val:  99%|█████████▉| 1636/1655 [00:00<00:00, 2721.29it/s]
+val: 100%|██████████| 1655/1655 [00:00<00:00, 2709.61it/s]
+
+test:   0%|          | 0/1656 [00:00<?, ?it/s]
+test:  16%|█▌        | 265/1656 [00:00<00:00, 2649.76it/s]
+test:  32%|███▏      | 532/1656 [00:00<00:00, 2660.78it/s]
+test:  48%|████▊     | 799/1656 [00:00<00:00, 1601.01it/s]
+test:  61%|██████    | 1011/1656 [00:00<00:00, 1501.94it/s]
+test:  76%|███████▌  | 1253/1656 [00:00<00:00, 1736.83it/s]
+test:  88%|████████▊ | 1450/1656 [00:00<00:00, 1685.05it/s]
+test: 100%|██████████| 1656/1656 [00:00<00:00, 1811.99it/s]
+ |
+
+## Class Gate
+
+| class_id | class | train_images | train_boxes | val_images | val_boxes | test_images | test_boxes | total_boxes | gate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | person | 7099 | 104911 | 881 | 12779 | 925 | 13414 | 131104 | pass |
+| 1 | vehicle | 7473 | 174523 | 936 | 22195 | 961 | 22879 | 219597 | pass |
+| 2 | boat | 335 | 725 | 39 | 76 | 40 | 103 | 904 | pass |
+| 3 | engineering_vehicle | 962 | 1000 | 129 | 137 | 124 | 131 | 1268 | pass |
+| 4 | excavator | 1097 | 1360 | 156 | 201 | 119 | 141 | 1702 | pass |
+| 5 | dump_truck | 1025 | 1262 | 127 | 152 | 112 | 135 | 1549 | pass |
+| 6 | vendor_cart | 1014 | 1269 | 110 | 145 | 140 | 181 | 1595 | pass |
+
+## Training Gate
+
+| ready | reason |
+| --- | --- |
+| True | all core classes meet train>=200 and val>0 |
+
+
+============================================================
+FILE: reports/m1_round31_taxonomy_decision.md
+============================================================
+# M1 Round3.1 Taxonomy Decision
+
+Generated: 2026-05-01 22:59:07 UTC
+
+Decision: M1 adopts Plan A, a coarse UAV RGB general detector.
+
+The old M1 class table mixed a generic parent class `vehicle` with child classes `car`, `truck`, and `bus`. This left `vehicle=0` and made downstream semantics ambiguous: the same object family could be represented by both parent and child labels. In Round3.1, ordinary road vehicles are folded into a single coarse `vehicle` class, while domain-specific objects that need separate operational handling remain separate.
+
+## Target Classes
+
+| class_id | class |
+| --- | --- |
+| 0 | person |
+| 1 | vehicle |
+| 2 | boat |
+| 3 | engineering_vehicle |
+| 4 | excavator |
+| 5 | dump_truck |
+| 6 | vendor_cart |
+
+## Files
+
+| file | purpose |
+| --- | --- |
+| configs/m1_uav_rgb_general_round31.yaml | Round3.1 data YAML for YOLO training |
+| configs/class_maps/m1_round31_class_map.yaml | Explicit class alias and old-id remap rules |
+
+## Non-Goals
+
+- v0.3 artifacts are not overwritten.
+- The old `configs/m1_uav_rgb_general.yaml` remains unchanged.
+- Fine-grained road semantics are handled by M5, not by M1.
+
+
+============================================================
+FILE: reports/m1_round31_training_summary.md
+============================================================
+# M1 Round3.1 Training Summary
+
+Generated: 2026-05-02 09:15:13 UTC
+
+## Run
+
+| item | value |
+| --- | --- |
+| run_name | round31_m1_uav_rgb_general |
+| source_weight | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round3/best.pt |
+| data_yaml | /root/autodl-fs/xingmu_model/configs/m1_uav_rgb_general_round31.yaml |
+| output_dir | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31 |
+| train_images | 13243 |
+| val_images | 1655 |
+| epochs_logged | 100 |
+| effective_batch | 8 |
+| batch_decision | batch=16 was attempted first, but CUDA OOM fallback in TaskAlignedAssigner made it unstable; training resumed from last.pt with batch=8. |
+| batch16_probe_archive | /root/autodl-fs/xingmu_model/reports/train_logs/batch_probe_archive/round31_m1_uav_rgb_general_b16_unstable_before_interrupt.log |
+| device | 0 with CUDA_VISIBLE_DEVICES=0 |
+
+## Best Metrics From Training Results
+
+| best_epoch | precision | recall | mAP50 | mAP50-95 | last_epoch | last_mAP50 | last_mAP50-95 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0.91918 | 0.85693 | 0.90992 | 0.71061 | 100 | 0.86471 | 0.65316 |
+
+## Class Coverage
+
+| class_id | class | train_images | train_boxes | val_images | val_boxes | test_images | test_boxes | total_boxes | status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | person | 7099 | 104911 | 881 | 12779 | 925 | 13414 | 131104 | supported |
+| 1 | vehicle | 7473 | 174523 | 936 | 22195 | 961 | 22879 | 219597 | supported |
+| 2 | boat | 335 | 725 | 39 | 76 | 40 | 103 | 904 | supported |
+| 3 | engineering_vehicle | 962 | 1000 | 129 | 137 | 124 | 131 | 1268 | supported |
+| 4 | excavator | 1097 | 1360 | 156 | 201 | 119 | 141 | 1702 | supported |
+| 5 | dump_truck | 1025 | 1262 | 127 | 152 | 112 | 135 | 1549 | supported |
+| 6 | vendor_cart | 1014 | 1269 | 110 | 145 | 140 | 181 | 1595 | supported |
+
+## Dataset Quality Notes
+
+| source | decision | note |
+| --- | --- | --- |
+| m1_vendor_geoai | rejected | Fixed/UnFixed labels do not map to the Plan A taxonomy. |
+| m1_street_vendors_big | rejected | Downloaded source has no usable YOLO class names. |
+| m1_apoce | rejected | Optional Roboflow download produced no usable data.yaml in this run. |
+| public mixed-domain sources | accepted_with_caution | Useful for cold-start coverage; field validation is still required before strict production thresholds. |
+
+## Artifacts
+
+| file | path | exists | bytes | sha256_for_model_artifacts |
+| --- | --- | --- | --- | --- |
+| best.pt | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.pt | True | 40574117 | e0c1f512a52e2d120b7248d2286438500427a18b2e671bbbad4f73d3cb7d1e10 |
+| last.pt | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/last.pt | True | 40574181 | 4efbdd7197fb6bcbefdd0462406fa89357a0299e600f8e2d1cf25e1dda9b9d11 |
+| best.onnx | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.onnx | True | 80760216 | 4122f854b4d33c08fbfc603599de7e30e44e6cd38ba3db3c80d595cb85e8e58a |
+| data.yaml | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/data.yaml | True | 240 |  |
+| classes.txt | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/classes.txt | True | 87 |  |
+| args.yaml | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/args.yaml | True | 1861 |  |
+| results.csv | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/results.csv | True | 16354 |  |
+
+## Secret Scan
+
+| status | hits |
+| --- | --- |
+| pass | no exact secret hits outside configs/local_credentials.env |
+
+
+============================================================
+FILE: reports/develop0501_final_acceptance.md
+============================================================
+# develop0501 Final Acceptance
+
+Generated: 2026-05-01 22:46:41 UTC
+
+## Completed Items
+
+| item | status | evidence |
+| --- | --- | --- |
+| v0.3 release freeze | done | releases/v0.3_round3_20260501 |
+| v0.3 final class coverage | done | reports/v03_class_coverage_final.md |
+| M1 vehicle diagnosis | done | reports/m1_vehicle_taxonomy_diagnosis.md |
+| M7 Round3.1 data report | done | reports/m7_round31_data_report.md |
+| M7 Round3.1 training/export | done | weights/m7_solar/round31 |
+| deploy v0.3 config | done | deploy/v0.3_round3 |
+| deploy v0.3.1 M7 addendum | done | deploy/v0.3_round31 |
+| secret scan | pass | no exact secret hits outside configs/local_credentials.env |
+
+## M7 Round3.1 Metrics
+
+| epochs_logged | best_epoch | best_mAP50 | best_mAP50-95 | last_epoch | last_mAP50 | last_mAP50-95 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 100 | 62 | 0.61696 | 0.35883 | 100 | 0.60289 | 0.35673 |
+
+## M7 Artifacts
+
+| file | path | exists | bytes | sha256_for_model_artifacts |
+| --- | --- | --- | --- | --- |
+| best.pt | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.pt | True | 19242131 | a9b9f87779e6e8334a004983441a74e6708d8b455c82ad7798c5ad3acf215c42 |
+| last.pt | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/last.pt | True | 19242131 | f329b2a847f45719d91ab90a7a4ef15e2c1bac275440736ba2d2906ab3ba2650 |
+| best.onnx | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.onnx | True | 38205982 | c16c21d7f49d00a148aa627a674415aa2b5dc232986a8050bf80f2f81fdfbf72 |
+| data.yaml | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/data.yaml | True | 187 |  |
+| classes.txt | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/classes.txt | True | 64 |  |
+| results.csv | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/results.csv | True | 16358 |  |
+| args.yaml | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/args.yaml | True | 1733 |  |
+
+## Remaining Boundaries
+
+- M1 `vehicle` remains unsupported in v0.3 until the taxonomy choice in `reports/m1_vehicle_taxonomy_diagnosis.md` is implemented.
+- M7 Round3.1 improves shadow/soiling cold-start coverage, but remains `demo_only` until field validation because validation data is still public-source mixed-domain data.
+- Roboflow sources that failed are listed in `reports/m7_round31_need_user_action.md`.
+
+
+============================================================
+FILE: reports/develop0501_remaining_monitor.md
+============================================================
+# develop0501 Remaining Work And Monitor
+
+Generated: 2026-05-02 UTC
+
+## Execution Status
+
+| area | status | evidence |
+| --- | --- | --- |
+| v0.3 release freeze | complete | `releases/v0.3_round3_20260501` |
+| v0.3 class coverage | complete | `reports/v03_class_coverage_final.md` |
+| M1 vehicle taxonomy diagnosis | complete | `reports/m1_vehicle_taxonomy_diagnosis.md` |
+| M7 Round3.1 data acquisition/remap | complete | `reports/m7_round31_data_report.md` |
+| M7 Round3.1 training/export | complete | `weights/m7_solar/round31/best.pt`, `weights/m7_solar/round31/best.onnx` |
+| v0.3 deploy config | complete | `deploy/v0.3_round3` |
+| M7 v0.3.1 deploy addendum | complete | `deploy/v0.3_round31` |
+| final acceptance | complete | `reports/develop0501_final_acceptance.md` |
+
+## Current Model Position
+
+| model | current artifact | status | remaining boundary |
+| --- | --- | --- | --- |
+| M1 UAV RGB general | `weights/m1_uav_rgb_general/round3` | trained/exported | Generic `vehicle` remains unsupported until taxonomy is chosen. |
+| M2 thermal | `weights/m2_thermal/round3` | trained/exported | No develop0501 blocker. Optional future data enhancement only. |
+| M3 smoke/fire | `weights/m3_smoke_fire/formal` | retained/exported | No develop0501 blocker. |
+| M4 PPE | `weights/m4_ppe/formal` | retained/exported | No develop0501 blocker. |
+| M5 road/municipal | `weights/m5_road_municipal/round3` | trained/exported | No develop0501 blocker. Optional future data enhancement only. |
+| M6 water/environment | `weights/m6_water_env/round3` | trained/exported | No develop0501 blocker. Optional future data enhancement only. |
+| M7 solar | `weights/m7_solar/round31` | trained/exported | Demo-only until field validation; Round3.1 public-source data improved shadow/soiling. |
+
+## M7 Round3.1 Result
+
+| metric | value |
+| --- | --- |
+| epochs | 100 |
+| best epoch | 62 |
+| best mAP50 | 0.61696 |
+| best mAP50-95 | 0.35883 |
+| last epoch mAP50 | 0.60289 |
+| last epoch mAP50-95 | 0.35673 |
+
+Class coverage after Round3.1:
+
+| class | total boxes | val boxes | status |
+| --- | --- | --- | --- |
+| solar_panel | 11529 | 1239 | supported |
+| panel_damage | 6724 | 607 | supported |
+| panel_soiling | 14723 | 1324 | supported |
+| hotspot | 14718 | 1425 | supported |
+| shadow | 1134 | 99 | supported |
+
+## Items Not Safe To Continue Automatically
+
+| item | reason | required user support |
+| --- | --- | --- |
+| M1 taxonomy implementation | `vehicle` conflicts with fine-grained `car/truck/bus/engineering_vehicle/dump_truck`; the current document required diagnosis first, not immediate retraining. | Choose coarse M1 mapping or fine M1 without generic vehicle. |
+| M1 round31 retraining | Depends on the taxonomy choice above. | Approve Plan A or Plan B from `reports/m1_vehicle_taxonomy_diagnosis.md`. |
+| Failed M7 Roboflow candidates | Some workspace/project/version IDs were inaccessible or unavailable through API. | Provide valid Roboflow Universe URL/version, project access, or YOLO bbox/segmentation export archives. |
+| TensorRT engine export | develop0501 explicitly kept PT/ONNX and did not require TensorRT. | Confirm TensorRT environment and deployment requirement if engine export is needed later. |
+
+## Monitor Snapshot
+
+At the end of this pass there were no active Xingmu training or export processes. The project single-GPU policy remains:
+
+```text
+CUDA_VISIBLE_DEVICES=0
+YOLO_DEVICE=0
+XINGMU_ALLOWED_HOST_GPU=0
+XINGMU_GPU_POLICY=single-host-gpu-0-only
+```
+
+The credential scan in `reports/develop0501_final_acceptance.md` passes: no exact Kaggle/Roboflow secret values were found outside `configs/local_credentials.env`.
+
+
+============================================================
+FILE: reports/env_check.md
+============================================================
+# Environment Check
+
+Generated: 2026-05-02 09:18:03 UTC
+Project root: `/root/autodl-fs/xingmu_model`
+Python: `3.10.8`
+Executable: `/root/miniconda3/bin/python3`
+Platform: `Linux-6.2.0-26-generic-x86_64-with-glibc2.35`
+
+## GPU
+
+| item | status | detail |
+| --- | --- | --- |
+| torch | ok | 2.1.0+cu121 |
+| cuda available | True |  |
+| gpu 0 | NVIDIA GeForce RTX 4090 |  |
+| cuda version | 12.1 |  |
+
+## Python Modules
+
+| module | status | version/error |
+| --- | --- | --- |
+| torch | ok | 2.1.0+cu121 |
+| ultralytics | ok | 8.4.41 |
+| fiftyone | ok | 1.14.2 |
+| gdown | ok | 5.2.0 |
+| kaggle | ok |  |
+| roboflow | ok | 1.1.58 |
+| pycocotools | ok |  |
+| lxml | ok | 6.0.1 |
+| tqdm | ok | 4.67.1 |
+| cv2 | ok | 4.8.1 |
+| PIL | ok | 10.1.0 |
+| sklearn | ok | 1.6.1 |
+| sahi | ok | 0.11.18 |
+| yaml | ok | 6.0.1 |
+| pandas | ok | 2.2.3 |
+| openpyxl | ok | 3.1.5 |
+| imagehash | ok | 4.3.2 |
+
+## Command Line Tools
+
+| binary | status | path | version |
+| --- | --- | --- | --- |
+| git | ok | /usr/bin/git | git version 2.34.1 |
+| git-lfs | ok | /usr/bin/git-lfs | git-lfs/3.0.2 (GitHub; linux amd64; go 1.18.1) |
+| wget | ok | /usr/bin/wget | GNU Wget 1.21.2 built on linux-gnu. |
+| curl | ok | /usr/bin/curl | curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/ |
+| unzip | ok | /usr/bin/unzip | caution:  both -n and -o specified; ignoring -o |
+| 7z | ok | /usr/bin/7z | Command Line Error: |
+| rsync | ok | /usr/bin/rsync | rsync  version 3.2.7  protocol version 31 |
+| jq | ok | /usr/bin/jq | jq-1.6 |
+| tree | ok | /usr/bin/tree | tree v2.0.2 (c) 1996 - 2022 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro |
+| yolo | ok | /root/miniconda3/bin/yolo | WARNING ⚠️ argument '--version' does not require leading dashes '--', updating to 'version'. |
+
+## Notes
+
+- Required Python modules are importable.
+- Required command line tools are available.
+
+
+============================================================
+FILE: deploy/v0.3_round31/README.md
+============================================================
+# v0.3 Round3.1 Deploy Addendum
+
+Generated: 2026-05-02 09:15:15 UTC
+
+This addendum updates M1 Plan A and M7 Round3.1 artifacts. The base v0.3 deployment configuration remains inherited from `deploy/v0.3_round3`.
+
+## Included Artifact Sets
+
+| model | artifact_set | pt | onnx | status |
+| --- | --- | --- | --- | --- |
+| m1_uav_rgb_general | round31 | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.pt | /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.onnx | trained_field_validation_required |
+| m7_solar | round31 | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.pt | /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.onnx | demo_only_field_validation_required |
+
+## Runtime Policy
+
+Use one visible GPU only: source `configs/runtime_gpu.env` before validation, export, or service tests.
+
+TensorRT engine is not part of this addendum unless a TensorRT runtime is explicitly available and separately validated.
+
+
+============================================================
+FILE: deploy/v0.3_round31/model_registry.yaml
+============================================================
+version: v0.3_round31
+generated: 2026-05-02 09:15:15 UTC
+inherits: deploy/v0.3_round3
+gpu_policy: single-host-gpu-0-only
+models:
+- model_id: m1_uav_rgb_general_round31
+  model_group: m1_uav_rgb_general
+  version: v0.3_round31
+  artifact_set: round31
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/classes.txt
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: trained_field_validation_required
+  mAP50: '0.90992'
+  mAP50_95: '0.71061'
+  note: Plan A coarse UAV RGB detector; car/bus/truck are folded into vehicle.
+- model_id: m7_solar_round31
+  model_group: m7_solar
+  version: v0.3_round31
+  artifact_set: round31
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/classes.txt
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_only_field_validation_required
+  mAP50: '0.61696'
+  mAP50_95: '0.35883'
+  note: Round3.1 specialty update for shadow and true panel_soiling.
+
+
+============================================================
+FILE: deploy/v0.3_round31/class_map.json
+============================================================
+{
+  "version": "v0.3_round31",
+  "classes": [
+    {
+      "business_class_name": "person",
+      "model_class_name": "person",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 0,
+      "supported": true,
+      "total_boxes": 131104,
+      "val_boxes": 12779
+    },
+    {
+      "business_class_name": "vehicle",
+      "model_class_name": "vehicle",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 1,
+      "supported": true,
+      "total_boxes": 219597,
+      "val_boxes": 22195
+    },
+    {
+      "business_class_name": "boat",
+      "model_class_name": "boat",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 2,
+      "supported": true,
+      "total_boxes": 904,
+      "val_boxes": 76
+    },
+    {
+      "business_class_name": "engineering_vehicle",
+      "model_class_name": "engineering_vehicle",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 3,
+      "supported": true,
+      "total_boxes": 1268,
+      "val_boxes": 137
+    },
+    {
+      "business_class_name": "excavator",
+      "model_class_name": "excavator",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 4,
+      "supported": true,
+      "total_boxes": 1702,
+      "val_boxes": 201
+    },
+    {
+      "business_class_name": "dump_truck",
+      "model_class_name": "dump_truck",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 5,
+      "supported": true,
+      "total_boxes": 1549,
+      "val_boxes": 152
+    },
+    {
+      "business_class_name": "vendor_cart",
+      "model_class_name": "vendor_cart",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 6,
+      "supported": true,
+      "total_boxes": 1595,
+      "val_boxes": 145
+    },
+    {
+      "business_class_name": "solar_panel",
+      "model_class_name": "solar_panel",
+      "model_group": "m7_solar",
+      "class_id": 0,
+      "supported": true,
+      "total_boxes": 11529,
+      "val_boxes": 1239
+    },
+    {
+      "business_class_name": "panel_damage",
+      "model_class_name": "panel_damage",
+      "model_group": "m7_solar",
+      "class_id": 1,
+      "supported": true,
+      "total_boxes": 6724,
+      "val_boxes": 607
+    },
+    {
+      "business_class_name": "panel_soiling",
+      "model_class_name": "panel_soiling",
+      "model_group": "m7_solar",
+      "class_id": 2,
+      "supported": true,
+      "total_boxes": 14723,
+      "val_boxes": 1324
+    },
+    {
+      "business_class_name": "hotspot",
+      "model_class_name": "hotspot",
+      "model_group": "m7_solar",
+      "class_id": 3,
+      "supported": true,
+      "total_boxes": 14718,
+      "val_boxes": 1425
+    },
+    {
+      "business_class_name": "shadow",
+      "model_class_name": "shadow",
+      "model_group": "m7_solar",
+      "class_id": 4,
+      "supported": true,
+      "total_boxes": 1134,
+      "val_boxes": 99
+    }
+  ]
+}
+
+
+============================================================
+FILE: deploy/v0.3_round31/threshold_config.yaml
+============================================================
+version: v0.3_round31
+models:
+  m1_uav_rgb_general:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      person:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      vehicle:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      boat:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      engineering_vehicle:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      excavator:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      dump_truck:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      vendor_cart:
+        recommended_conf: 0.3
+        higher_review_priority: true
+  m7_solar:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      solar_panel:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      panel_damage:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      panel_soiling:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      hotspot:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      shadow:
+        recommended_conf: 0.35
+        higher_review_priority: true

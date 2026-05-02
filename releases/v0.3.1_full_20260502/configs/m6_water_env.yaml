@@ -1,0 +1,13 @@
+path: /root/autodl-fs/xingmu_model/yolo/m6_water_env
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: floating_debris
+  1: floating_trash
+  2: garbage_bag
+  3: construction_waste
+  4: oil_spill
+  5: aquatic_plant
+  6: boat
+  7: person

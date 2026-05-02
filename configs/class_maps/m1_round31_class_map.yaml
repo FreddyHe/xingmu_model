@@ -1,0 +1,96 @@
+target_names:
+  0: person
+  1: vehicle
+  2: boat
+  3: engineering_vehicle
+  4: excavator
+  5: dump_truck
+  6: vendor_cart
+priority:
+- excavator before engineering_vehicle
+- dump_truck before vehicle
+- engineering_vehicle before vehicle
+- vendor_cart before vehicle
+- boat before vehicle
+- ordinary road vehicles map to vehicle
+aliases:
+  person:
+  - pedestrian
+  - person
+  vehicle:
+  - ambulance
+  - bicycle
+  - bus
+  - buses
+  - car
+  - cars
+  - gazelle
+  - motorbike
+  - motorcycle
+  - tanker
+  - tractor_trailer
+  - trailer
+  - truck
+  - trucks
+  - van
+  - vehicle
+  - vehicles
+  boat:
+  - boat
+  - boats
+  - fishing_boat
+  - motorboat
+  - sailboat
+  - ship
+  - ships
+  - vessel
+  engineering_vehicle:
+  - bucket_loader_big
+  - bucket_loader_standart
+  - bulldozer
+  - concrete_mixer
+  - concrete_pump
+  - construction_vehicle
+  - crane
+  - forklift
+  - front_end_loader
+  - front_loader
+  - heavy_equipment
+  - heavy_equipment_vehicle
+  - lifting_equipment
+  - loader
+  - mixer
+  - motor_grader
+  - piling_machine
+  - roller
+  - skid_steer
+  - tower_crane
+  - wheel_loader
+  excavator:
+  - excavator
+  - excavators
+  dump_truck:
+  - dump_truck
+  - dump_trucks
+  - dumptruck
+  vendor_cart:
+  - food_cart
+  - foodcart
+  - kiosk
+  - market_stall
+  - market_stalls
+  - shop_on_wheels
+  - street_vendor
+  - street_vendors
+  - vendor_cart
+old_m1_id_map:
+  0: 0
+  1: 1
+  2: 1
+  3: 1
+  4: 1
+  5: 2
+  6: 3
+  7: 4
+  8: 5
+  9: 6

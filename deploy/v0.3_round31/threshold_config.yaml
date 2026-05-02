@@ -1,0 +1,46 @@
+version: v0.3_round31
+models:
+  m1_uav_rgb_general:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      person:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      vehicle:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      boat:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      engineering_vehicle:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      excavator:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      dump_truck:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      vendor_cart:
+        recommended_conf: 0.3
+        higher_review_priority: true
+  m7_solar:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      solar_panel:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      panel_damage:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      panel_soiling:
+        recommended_conf: 0.3
+        higher_review_priority: true
+      hotspot:
+        recommended_conf: 0.25
+        higher_review_priority: false
+      shadow:
+        recommended_conf: 0.35
+        higher_review_priority: true

@@ -1,0 +1,8 @@
+path: /root/autodl-fs/xingmu_model/yolo/m4_ppe
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: person
+  1: head
+  2: helmet

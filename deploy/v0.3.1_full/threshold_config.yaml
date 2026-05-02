@@ -1,0 +1,183 @@
+version: v0.3.1_full
+default_iou: 0.7
+models:
+  m1_uav_rgb_general:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      person:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      vehicle:
+        class_id: 1
+        recommended_conf: 0.25
+        higher_review_priority: false
+      boat:
+        class_id: 2
+        recommended_conf: 0.25
+        higher_review_priority: false
+      engineering_vehicle:
+        class_id: 3
+        recommended_conf: 0.3
+        higher_review_priority: true
+      excavator:
+        class_id: 4
+        recommended_conf: 0.3
+        higher_review_priority: true
+      dump_truck:
+        class_id: 5
+        recommended_conf: 0.3
+        higher_review_priority: true
+      vendor_cart:
+        class_id: 6
+        recommended_conf: 0.3
+        higher_review_priority: true
+  m2_thermal:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      thermal_person:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      thermal_vehicle:
+        class_id: 1
+        recommended_conf: 0.25
+        higher_review_priority: false
+      thermal_boat:
+        class_id: 2
+        recommended_conf: 0.25
+        higher_review_priority: false
+      thermal_hotspot:
+        class_id: 3
+        recommended_conf: 0.25
+        higher_review_priority: false
+      thermal_fire:
+        class_id: 4
+        recommended_conf: 0.25
+        higher_review_priority: false
+  m3_smoke_fire:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      smoke:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      fire:
+        class_id: 1
+        recommended_conf: 0.25
+        higher_review_priority: false
+  m4_ppe:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      person:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      head:
+        class_id: 1
+        recommended_conf: 0.25
+        higher_review_priority: false
+      helmet:
+        class_id: 2
+        recommended_conf: 0.25
+        higher_review_priority: false
+  m5_road_municipal:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      pothole:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      crack:
+        class_id: 1
+        recommended_conf: 0.25
+        higher_review_priority: false
+      road_damage:
+        class_id: 2
+        recommended_conf: 0.25
+        higher_review_priority: false
+      road_debris:
+        class_id: 3
+        recommended_conf: 0.25
+        higher_review_priority: false
+      manhole:
+        class_id: 4
+        recommended_conf: 0.25
+        higher_review_priority: false
+      traffic_marking:
+        class_id: 5
+        recommended_conf: 0.25
+        higher_review_priority: false
+      waterlogging:
+        class_id: 6
+        recommended_conf: 0.25
+        higher_review_priority: false
+      vehicle:
+        class_id: 7
+        recommended_conf: 0.25
+        higher_review_priority: false
+  m6_water_env:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      floating_debris:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      floating_trash:
+        class_id: 1
+        recommended_conf: 0.25
+        higher_review_priority: false
+      garbage_bag:
+        class_id: 2
+        recommended_conf: 0.25
+        higher_review_priority: false
+      construction_waste:
+        class_id: 3
+        recommended_conf: 0.25
+        higher_review_priority: false
+      oil_spill:
+        class_id: 4
+        recommended_conf: 0.25
+        higher_review_priority: false
+      aquatic_plant:
+        class_id: 5
+        recommended_conf: 0.25
+        higher_review_priority: false
+      boat:
+        class_id: 6
+        recommended_conf: 0.25
+        higher_review_priority: false
+      person:
+        class_id: 7
+        recommended_conf: 0.25
+        higher_review_priority: false
+  m7_solar:
+    default_conf: 0.25
+    default_iou: 0.7
+    classes:
+      solar_panel:
+        class_id: 0
+        recommended_conf: 0.25
+        higher_review_priority: false
+      panel_damage:
+        class_id: 1
+        recommended_conf: 0.3
+        higher_review_priority: true
+      panel_soiling:
+        class_id: 2
+        recommended_conf: 0.3
+        higher_review_priority: true
+      hotspot:
+        class_id: 3
+        recommended_conf: 0.25
+        higher_review_priority: false
+      shadow:
+        class_id: 4
+        recommended_conf: 0.35
+        higher_review_priority: true

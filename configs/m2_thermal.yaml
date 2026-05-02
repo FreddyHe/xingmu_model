@@ -1,0 +1,10 @@
+path: /root/autodl-fs/xingmu_model/yolo/m2_thermal
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: thermal_person
+  1: thermal_vehicle
+  2: thermal_boat
+  3: thermal_hotspot
+  4: thermal_fire

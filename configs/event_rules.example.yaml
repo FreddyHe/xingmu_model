@@ -1,0 +1,36 @@
+crowd_gathering:
+  polygon: [[100, 100], [900, 100], [900, 700], [100, 700]]
+  min_count: 8
+  min_seconds: 5
+  min_score: 0.35
+
+traffic_jam:
+  polygon: [[0, 300], [1280, 300], [1280, 720], [0, 720]]
+  min_seconds: 20
+  min_score: 0.3
+
+illegal_parking:
+  polygon: [[300, 250], [900, 250], [900, 650], [300, 650]]
+  min_seconds: 60
+  min_score: 0.35
+
+emergency_lane_occupation:
+  polygon: [[980, 260], [1280, 260], [1280, 720], [980, 720]]
+  min_seconds: 60
+  min_score: 0.35
+
+water_intrusion:
+  polygon: [[0, 450], [1280, 450], [1280, 720], [0, 720]]
+  min_seconds: 3
+  min_score: 0.35
+
+illegal_fishing:
+  polygon: [[0, 380], [1280, 380], [1280, 520], [0, 520]]
+  min_seconds: 120
+  min_score: 0.35
+
+no_helmet:
+  min_score: 0.4
+  helmet_iou: 0.05
+  min_seconds: 2
+

@@ -1,0 +1,35 @@
+version: v0.3_round31
+generated: 2026-05-02 09:15:15 UTC
+inherits: deploy/v0.3_round3
+gpu_policy: single-host-gpu-0-only
+models:
+- model_id: m1_uav_rgb_general_round31
+  model_group: m1_uav_rgb_general
+  version: v0.3_round31
+  artifact_set: round31
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/classes.txt
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: trained_field_validation_required
+  mAP50: '0.90992'
+  mAP50_95: '0.71061'
+  note: Plan A coarse UAV RGB detector; car/bus/truck are folded into vehicle.
+- model_id: m7_solar_round31
+  model_group: m7_solar
+  version: v0.3_round31
+  artifact_set: round31
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/classes.txt
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_only_field_validation_required
+  mAP50: '0.61696'
+  mAP50_95: '0.35883'
+  note: Round3.1 specialty update for shadow and true panel_soiling.

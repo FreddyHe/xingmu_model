@@ -1,0 +1,12 @@
+path: /root/autodl-fs/xingmu_model/datasets/m1_uav_rgb_general_round31
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: person
+  1: vehicle
+  2: boat
+  3: engineering_vehicle
+  4: excavator
+  5: dump_truck
+  6: vendor_cart

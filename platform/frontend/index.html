@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xingmu Model Zoo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">v0.3.1 full release</p>
+        <h1>Xingmu Model Zoo</h1>
+      </div>
+      <div class="status-pill" id="serverStatus">connecting</div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="model-rail" aria-label="Model groups">
+        <div class="rail-header">
+          <span>Models</span>
+          <button class="icon-button" id="refreshButton" title="Refresh model registry" type="button">R</button>
+        </div>
+        <div id="modelList" class="model-list"></div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-header">
+          <div>
+            <p class="eyebrow" id="activeModelId">select a model</p>
+            <h2 id="activeModelName">Model details</h2>
+          </div>
+          <div class="metric-strip">
+            <div>
+              <span>mAP50</span>
+              <strong id="metricMap50">-</strong>
+            </div>
+            <div>
+              <span>mAP50-95</span>
+              <strong id="metricMap5095">-</strong>
+            </div>
+            <div>
+              <span>imgsz</span>
+              <strong id="metricImgsz">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="class-panel">
+            <div class="section-heading">
+              <h3>Classes</h3>
+              <span id="classCount">0</span>
+            </div>
+            <div id="classGrid" class="class-grid"></div>
+          </section>
+
+          <section class="example-panel">
+            <div class="section-heading">
+              <h3 id="exampleTitle">Examples</h3>
+              <span id="exampleStatus">idle</span>
+            </div>
+            <div id="exampleGallery" class="example-gallery"></div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="test-panel">
+        <div class="section-heading">
+          <h3>Upload Test</h3>
+          <span id="backendLabel">PT</span>
+        </div>
+        <form id="predictForm" class="predict-form">
+          <label>
+            Backend
+            <select name="backend" id="backendSelect">
+              <option value="pt">PT</option>
+              <option value="onnx">ONNX</option>
+            </select>
+          </label>
+          <label>
+            Classes
+            <input name="classes" id="classFilter" placeholder="optional: vehicle,person" />
+          </label>
+          <label>
+            Confidence
+            <input name="conf" id="confInput" type="number" step="0.01" min="0.01" max="0.99" placeholder="registry default" />
+          </label>
+          <label class="file-drop">
+            <input name="file" id="fileInput" type="file" accept="image/*" />
+            <span id="fileName">Choose image</span>
+          </label>
+          <button class="primary-button" id="predictButton" type="submit">Run detection</button>
+        </form>
+
+        <div class="result-view">
+          <img id="resultImage" alt="" />
+          <div class="detections-table-wrap">
+            <table class="detections-table">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Conf</th>
+                </tr>
+              </thead>
+              <tbody id="detectionsBody"></tbody>
+            </table>
+          </div>
+          <pre id="resultJson" class="json-view">{}</pre>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

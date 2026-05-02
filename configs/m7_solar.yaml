@@ -1,0 +1,10 @@
+path: /root/autodl-fs/xingmu_model/yolo/m7_solar
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: solar_panel
+  1: panel_damage
+  2: panel_soiling
+  3: hotspot
+  4: shadow

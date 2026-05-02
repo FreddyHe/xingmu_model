@@ -1,0 +1,242 @@
+scenes:
+  - id: 1
+    business_scene: 通用场景
+    algorithm_name: 人形
+    handling: object_detection
+    recommended_models: [m1_uav_rgb_general]
+    base_targets: [person]
+  - id: 2
+    business_scene: 通用场景
+    algorithm_name: 红外人形
+    handling: object_detection
+    recommended_models: [m2_thermal]
+    base_targets: [thermal_person]
+  - id: 3
+    business_scene: 通用场景
+    algorithm_name: 车辆
+    handling: object_detection
+    recommended_models: [m1_uav_rgb_general]
+    base_targets: [vehicle, car, truck, bus]
+  - id: 4
+    business_scene: 通用场景
+    algorithm_name: 红外车辆
+    handling: object_detection
+    recommended_models: [m2_thermal]
+    base_targets: [thermal_vehicle]
+  - id: 5
+    business_scene: 通用场景
+    algorithm_name: 人群聚集
+    handling: detection_tracking_rule
+    recommended_models: [m1_uav_rgb_general, m9_event_rules]
+    base_targets: [person]
+  - id: 6
+    business_scene: 通用场景
+    algorithm_name: 船只
+    handling: object_detection
+    recommended_models: [m1_uav_rgb_general, m6_water_env]
+    base_targets: [boat]
+  - id: 7
+    business_scene: 通用场景
+    algorithm_name: 红外船只
+    handling: object_detection
+    recommended_models: [m2_thermal]
+    base_targets: [thermal_boat]
+  - id: 8
+    business_scene: 通用场景
+    algorithm_name: 通用文字OCR识别
+    handling: ocr
+    recommended_models: [m8_ocr_plate]
+    base_targets: [text_detection, text_recognition]
+  - id: 9
+    business_scene: 消防场景
+    algorithm_name: 烟火
+    handling: object_detection
+    recommended_models: [m3_smoke_fire]
+    base_targets: [smoke, fire]
+  - id: 10
+    business_scene: 消防场景
+    algorithm_name: 红外烟火
+    handling: object_detection
+    recommended_models: [m2_thermal, m3_smoke_fire]
+    base_targets: [thermal_hotspot, thermal_fire]
+  - id: 11
+    business_scene: 工地场景
+    algorithm_name: 安全帽
+    handling: object_detection
+    recommended_models: [m4_ppe]
+    base_targets: [helmet]
+  - id: 12
+    business_scene: 工地场景
+    algorithm_name: 安全帽未佩戴
+    handling: detection_rule
+    recommended_models: [m4_ppe, m9_event_rules]
+    base_targets: [person, head, helmet]
+  - id: 13
+    business_scene: 工地场景
+    algorithm_name: 工程车辆
+    handling: object_detection
+    recommended_models: [m1_uav_rgb_general]
+    base_targets: [engineering_vehicle, truck]
+  - id: 14
+    business_scene: 工地场景
+    algorithm_name: 挖掘机
+    handling: object_detection
+    recommended_models: [m1_uav_rgb_general]
+    base_targets: [excavator]
+  - id: 15
+    business_scene: 城管场景
+    algorithm_name: 渣土车
+    handling: object_detection
+    recommended_models: [m1_uav_rgb_general]
+    base_targets: [dump_truck, truck]
+  - id: 16
+    business_scene: 城管场景
+    algorithm_name: 垃圾包
+    handling: object_detection
+    recommended_models: [m6_water_env]
+    base_targets: [garbage_bag]
+  - id: 17
+    business_scene: 城管场景
+    algorithm_name: 小吃车
+    handling: low_data_object_detection
+    recommended_models: [m1_uav_rgb_general]
+    base_targets: [vendor_cart]
+  - id: 18
+    business_scene: 城管场景
+    algorithm_name: 违规摆摊
+    handling: detection_roi_rule
+    recommended_models: [m1_uav_rgb_general, m9_event_rules]
+    base_targets: [person, vendor_cart, vehicle]
+  - id: 19
+    business_scene: 城管场景
+    algorithm_name: 建筑垃圾乱堆
+    handling: detection_or_segmentation
+    recommended_models: [m6_water_env]
+    base_targets: [construction_waste]
+  - id: 20
+    business_scene: 市政场景
+    algorithm_name: 井盖
+    handling: object_detection
+    recommended_models: [m5_road_municipal]
+    base_targets: [manhole]
+  - id: 21
+    business_scene: 能源场景
+    algorithm_name: 太阳能板
+    handling: detection_or_segmentation
+    recommended_models: [m7_solar]
+    base_targets: [solar_panel, panel_damage, hotspot]
+  - id: 22
+    business_scene: 水利场景
+    algorithm_name: 非法垂钓
+    handling: detection_roi_behavior_rule
+    recommended_models: [m1_uav_rgb_general, m9_event_rules]
+    base_targets: [person]
+  - id: 23
+    business_scene: 水利场景
+    algorithm_name: 水面漂浮物
+    handling: object_detection
+    recommended_models: [m6_water_env]
+    base_targets: [floating_debris]
+  - id: 24
+    business_scene: 水利场景
+    algorithm_name: 水面油污
+    handling: segmentation_or_anomaly
+    recommended_models: [m6_water_env]
+    base_targets: [oil_spill]
+  - id: 25
+    business_scene: 水利场景
+    algorithm_name: 水面垃圾
+    handling: object_detection
+    recommended_models: [m6_water_env]
+    base_targets: [floating_trash]
+  - id: 26
+    business_scene: 水利场景
+    algorithm_name: 水面植物
+    handling: segmentation_preferred
+    recommended_models: [m6_water_env]
+    base_targets: [aquatic_plant]
+  - id: 27
+    business_scene: 水利场景
+    algorithm_name: 涉水识别
+    handling: detection_roi_rule
+    recommended_models: [m1_uav_rgb_general, m9_event_rules]
+    base_targets: [person, vehicle]
+  - id: 28
+    business_scene: 环保场景
+    algorithm_name: 东西焚烧
+    handling: detection_roi_rule
+    recommended_models: [m3_smoke_fire, m9_event_rules]
+    base_targets: [smoke, fire]
+  - id: 29
+    business_scene: 交通场景
+    algorithm_name: 交通拥堵
+    handling: detection_tracking_rule
+    recommended_models: [m1_uav_rgb_general, m5_road_municipal, m9_event_rules]
+    base_targets: [vehicle]
+  - id: 30
+    business_scene: 交通场景
+    algorithm_name: 路面标线
+    handling: segmentation_or_detection
+    recommended_models: [m5_road_municipal]
+    base_targets: [traffic_marking]
+  - id: 31
+    business_scene: 交通场景
+    algorithm_name: 路面破损
+    handling: detection_or_segmentation
+    recommended_models: [m5_road_municipal]
+    base_targets: [pothole, crack, road_damage]
+  - id: 32
+    business_scene: 交通场景
+    algorithm_name: 路面杂物
+    handling: object_detection
+    recommended_models: [m5_road_municipal]
+    base_targets: [road_debris]
+  - id: 33
+    business_scene: 交通场景
+    algorithm_name: 路面积水
+    handling: detection_or_segmentation
+    recommended_models: [m5_road_municipal]
+    base_targets: [waterlogging]
+  - id: 34
+    business_scene: 交通场景
+    algorithm_name: 非机动车道占用
+    handling: detection_roi_rule
+    recommended_models: [m1_uav_rgb_general, m5_road_municipal, m9_event_rules]
+    base_targets: [vehicle]
+  - id: 35
+    business_scene: 交通场景
+    algorithm_name: 违停区域占用
+    handling: detection_roi_temporal_rule
+    recommended_models: [m1_uav_rgb_general, m5_road_municipal, m9_event_rules]
+    base_targets: [vehicle]
+  - id: 36
+    business_scene: 交通场景
+    algorithm_name: 近景车牌号码识别
+    handling: license_plate_ocr
+    recommended_models: [m8_ocr_plate]
+    base_targets: [plate_detection, plate_recognition]
+  - id: 37
+    business_scene: 交通场景
+    algorithm_name: 高速应急车道占用
+    handling: detection_roi_temporal_rule
+    recommended_models: [m1_uav_rgb_general, m5_road_municipal, m9_event_rules]
+    base_targets: [vehicle]
+  - id: 38
+    business_scene: 交通场景
+    algorithm_name: 行人闯入高速公路
+    handling: detection_roi_rule
+    recommended_models: [m1_uav_rgb_general, m9_event_rules]
+    base_targets: [person]
+  - id: 39
+    business_scene: 林业场景
+    algorithm_name: 林场违建识别
+    handling: remote_sensing_change_detection
+    recommended_models: [m10_change_detection]
+    base_targets: [building_change]
+  - id: 40
+    business_scene: 林业场景
+    algorithm_name: 非法偷盗识别
+    handling: thermal_detection_intrusion_rule
+    recommended_models: [m2_thermal, m9_event_rules]
+    base_targets: [thermal_person, thermal_vehicle]
+

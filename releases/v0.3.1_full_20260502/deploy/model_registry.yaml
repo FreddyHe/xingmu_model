@@ -1,0 +1,145 @@
+version: v0.3.1_full
+generated: 2026-05-02 12:31:00 UTC
+gpu_policy: single-host-gpu-0-only
+release_type: public-data cold-start full coverage baseline
+models:
+- model_id: m1_uav_rgb_general_round31
+  model_group: m1_uav_rgb_general
+  display_name: M1 visible-light UAV general detector
+  version: v0.3.1_full
+  artifact_set: round31
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/classes.txt
+  class_count: 7
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.90992'
+  mAP50_95: '0.71061'
+  metric_source: /root/autodl-fs/xingmu_model/weights/m1_uav_rgb_general/round31/results.csv
+  field_validation_required: true
+  known_limitations: Public mixed-domain cold-start data; road vehicle subtypes are
+    intentionally folded into the coarse vehicle class.
+- model_id: m2_thermal_round3
+  model_group: m2_thermal
+  display_name: M2 thermal detector
+  version: v0.3.1_full
+  artifact_set: round3
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/classes.txt
+  class_count: 5
+  imgsz: 640
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.81894'
+  mAP50_95: '0.6163'
+  metric_source: /root/autodl-fs/xingmu_model/weights/m2_thermal/round3/results.csv
+  field_validation_required: true
+  known_limitations: Thermal public data baseline; field validation is required for
+    sensor-specific calibration.
+- model_id: m3_smoke_fire_formal
+  model_group: m3_smoke_fire
+  display_name: M3 smoke/fire detector
+  version: v0.3.1_full
+  artifact_set: formal
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m3_smoke_fire/formal/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m3_smoke_fire/formal/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m3_smoke_fire/formal/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m3_smoke_fire/formal/classes.txt
+  class_count: 2
+  imgsz: 960
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.766'
+  mAP50_95: '0.439'
+  metric_source: validation_report_fallback
+  field_validation_required: true
+  known_limitations: Smoke/fire appearance varies strongly by camera, time, and scene;
+    use for demo and pre-labeling before field tuning.
+- model_id: m4_ppe_formal
+  model_group: m4_ppe
+  display_name: M4 PPE helmet detector
+  version: v0.3.1_full
+  artifact_set: formal
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m4_ppe/formal/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m4_ppe/formal/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m4_ppe/formal/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m4_ppe/formal/classes.txt
+  class_count: 3
+  imgsz: 960
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.656'
+  mAP50_95: '0.448'
+  metric_source: validation_report_fallback
+  field_validation_required: true
+  known_limitations: PPE labels are public-data baseline labels; site-specific helmet
+    styles and occlusion require validation.
+- model_id: m5_road_municipal_round3
+  model_group: m5_road_municipal
+  display_name: M5 road and municipal detector
+  version: v0.3.1_full
+  artifact_set: round3
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/classes.txt
+  class_count: 8
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.67123'
+  mAP50_95: '0.4205'
+  metric_source: /root/autodl-fs/xingmu_model/weights/m5_road_municipal/round3/results.csv
+  field_validation_required: true
+  known_limitations: Road damage and municipal object domains are mixed; controlled
+    field validation is required.
+- model_id: m6_water_env_round3
+  model_group: m6_water_env
+  display_name: M6 water/environment detector
+  version: v0.3.1_full
+  artifact_set: round3
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/classes.txt
+  class_count: 8
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.75577'
+  mAP50_95: '0.49869'
+  metric_source: /root/autodl-fs/xingmu_model/weights/m6_water_env/round3/results.csv
+  field_validation_required: true
+  known_limitations: Water surface conditions and debris categories are highly site-dependent;
+    production use needs local validation.
+- model_id: m7_solar_round31
+  model_group: m7_solar
+  display_name: M7 solar inspection detector
+  version: v0.3.1_full
+  artifact_set: round31
+  artifact_path_pt: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.pt
+  artifact_path_onnx: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/best.onnx
+  data_yaml: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/data.yaml
+  classes_txt: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/classes.txt
+  class_count: 5
+  imgsz: 1024
+  recommended_conf: 0.25
+  recommended_iou: 0.7
+  status: demo_ready_field_validation_required
+  mAP50: '0.61696'
+  mAP50_95: '0.35883'
+  metric_source: /root/autodl-fs/xingmu_model/weights/m7_solar/round31/results.csv
+  field_validation_required: true
+  known_limitations: Round3.1 improves shadow and soiling coverage, but PV site imagery
+    still needs field validation.

@@ -1,0 +1,62 @@
+m1_uav_rgb_general:
+  names:
+    0: person
+    1: vehicle
+    2: car
+    3: truck
+    4: bus
+    5: boat
+    6: engineering_vehicle
+    7: excavator
+    8: dump_truck
+    9: vendor_cart
+
+m2_thermal:
+  names:
+    0: thermal_person
+    1: thermal_vehicle
+    2: thermal_boat
+    3: thermal_hotspot
+    4: thermal_fire
+
+m3_smoke_fire:
+  names:
+    0: smoke
+    1: fire
+
+m4_ppe:
+  names:
+    0: person
+    1: head
+    2: helmet
+
+m5_road_municipal:
+  names:
+    0: pothole
+    1: crack
+    2: road_damage
+    3: road_debris
+    4: manhole
+    5: traffic_marking
+    6: waterlogging
+    7: vehicle
+
+m6_water_env:
+  names:
+    0: floating_debris
+    1: floating_trash
+    2: garbage_bag
+    3: construction_waste
+    4: oil_spill
+    5: aquatic_plant
+    6: boat
+    7: person
+
+m7_solar:
+  names:
+    0: solar_panel
+    1: panel_damage
+    2: panel_soiling
+    3: hotspot
+    4: shadow
+

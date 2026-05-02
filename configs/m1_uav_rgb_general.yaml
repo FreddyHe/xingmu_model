@@ -1,0 +1,15 @@
+path: /root/autodl-fs/xingmu_model/yolo/m1_uav_rgb_general
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: person
+  1: vehicle
+  2: car
+  3: truck
+  4: bus
+  5: boat
+  6: engineering_vehicle
+  7: excavator
+  8: dump_truck
+  9: vendor_cart

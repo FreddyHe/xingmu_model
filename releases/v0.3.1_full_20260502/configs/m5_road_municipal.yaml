@@ -1,0 +1,13 @@
+path: /root/autodl-fs/xingmu_model/yolo/m5_road_municipal
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: pothole
+  1: crack
+  2: road_damage
+  3: road_debris
+  4: manhole
+  5: traffic_marking
+  6: waterlogging
+  7: vehicle

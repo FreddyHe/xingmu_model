@@ -1,0 +1,113 @@
+{
+  "version": "v0.3_round31",
+  "classes": [
+    {
+      "business_class_name": "person",
+      "model_class_name": "person",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 0,
+      "supported": true,
+      "total_boxes": 131104,
+      "val_boxes": 12779
+    },
+    {
+      "business_class_name": "vehicle",
+      "model_class_name": "vehicle",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 1,
+      "supported": true,
+      "total_boxes": 219597,
+      "val_boxes": 22195
+    },
+    {
+      "business_class_name": "boat",
+      "model_class_name": "boat",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 2,
+      "supported": true,
+      "total_boxes": 904,
+      "val_boxes": 76
+    },
+    {
+      "business_class_name": "engineering_vehicle",
+      "model_class_name": "engineering_vehicle",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 3,
+      "supported": true,
+      "total_boxes": 1268,
+      "val_boxes": 137
+    },
+    {
+      "business_class_name": "excavator",
+      "model_class_name": "excavator",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 4,
+      "supported": true,
+      "total_boxes": 1702,
+      "val_boxes": 201
+    },
+    {
+      "business_class_name": "dump_truck",
+      "model_class_name": "dump_truck",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 5,
+      "supported": true,
+      "total_boxes": 1549,
+      "val_boxes": 152
+    },
+    {
+      "business_class_name": "vendor_cart",
+      "model_class_name": "vendor_cart",
+      "model_group": "m1_uav_rgb_general",
+      "class_id": 6,
+      "supported": true,
+      "total_boxes": 1595,
+      "val_boxes": 145
+    },
+    {
+      "business_class_name": "solar_panel",
+      "model_class_name": "solar_panel",
+      "model_group": "m7_solar",
+      "class_id": 0,
+      "supported": true,
+      "total_boxes": 11529,
+      "val_boxes": 1239
+    },
+    {
+      "business_class_name": "panel_damage",
+      "model_class_name": "panel_damage",
+      "model_group": "m7_solar",
+      "class_id": 1,
+      "supported": true,
+      "total_boxes": 6724,
+      "val_boxes": 607
+    },
+    {
+      "business_class_name": "panel_soiling",
+      "model_class_name": "panel_soiling",
+      "model_group": "m7_solar",
+      "class_id": 2,
+      "supported": true,
+      "total_boxes": 14723,
+      "val_boxes": 1324
+    },
+    {
+      "business_class_name": "hotspot",
+      "model_class_name": "hotspot",
+      "model_group": "m7_solar",
+      "class_id": 3,
+      "supported": true,
+      "total_boxes": 14718,
+      "val_boxes": 1425
+    },
+    {
+      "business_class_name": "shadow",
+      "model_class_name": "shadow",
+      "model_group": "m7_solar",
+      "class_id": 4,
+      "supported": true,
+      "total_boxes": 1134,
+      "val_boxes": 99
+    }
+  ]
+}
